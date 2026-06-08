@@ -1,0 +1,19 @@
+# Configuration Railway pour Hermes Agent
+# Voir https://docs.railway.com/reference/config-as-code
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Démarre Hermes en mode API server, bind sur 0.0.0.0:$PORT
+startCommand = "/opt/hermes/.venv/bin/hermes gateway run"
+
+# Healthcheck — Hermes met du temps à démarrer (preload skills, etc.)
+healthcheckPath = "/v1/models"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Sleep si inactif > 1h pour économiser
+sleepApplication = false
